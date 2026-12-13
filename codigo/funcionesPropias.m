@@ -116,9 +116,7 @@ cfg.q_reposo = [-65 20 -80 -30 90 0];
 cfg.camara.indice = 1;
 cfg.camara.altura = 630;
 cfg.camara.resolucion = [640 480];
-W = cfg.mesa.tam(1); H = cfg.mesa.tam(2);
-cfg.vision.marcas_M = [-15 -15; W+15 -15; W+15 H+15; -15 H+15];
-cfg.vision.marcas_M = [-15.6 -12.7; 167 -19.6; 161 386.5; -12.4 385.8];
+cfg.vision.marcas_M = [-15.6 -12.7; 167 -19.6; 161 386.5; -12.4 385.8];   % medidas en la mesa
 cfg.vision.corr_robot = [5.6 -9.5];
 cfg.vision.claro = 0.6;
 cfg.vision.umbral_tapa = 0.94;
@@ -130,8 +128,13 @@ cfg.vision.borde = 50;
 
 % Python y carpetas
 raiz = fileparts(mfilename('fullpath'));
-cfg.python = fullfile(raiz, '.venv', 'Scripts', 'python.exe');
-if ~isfile(cfg.python), cfg.python = 'python'; end
+cfg.python = 'python';
+for entorno = {fullfile(raiz, '.venv'), fullfile(fileparts(raiz), '.venv')}
+    if isfile(fullfile(entorno{1}, 'Scripts', 'python.exe'))
+        cfg.python = fullfile(entorno{1}, 'Scripts', 'python.exe');
+        break
+    end
+end
 cfg.robot_py = fullfile(raiz, 'robot_e6.py');
 cfg.dir_corridas = fullfile(raiz, 'corridas');
 

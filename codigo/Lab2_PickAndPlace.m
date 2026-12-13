@@ -13,7 +13,7 @@ origen_foto = 'camara';    % 'camara', 'archivo' o 'sintetica' (escena simulada)
 archivo_foto = '';         % solo con origen_foto = 'archivo'
 usar_robot = true;         % false: Python solo muestra los comandos
 velocidad = 20;            % en % de la velocidad máxima del robot
-con_obstaculo = false;     % true: dos objetos y un termo naranja en la alfombra
+con_obstaculo = false;     %#ok<*UNRCH> true: dos objetos y un termo naranja en la alfombra
 semilla = 7;               % solo con origen_foto = 'sintetica'
 
 %% Obstáculo (solo con con_obstaculo = true)
@@ -49,13 +49,14 @@ switch origen_foto
 end
 
 %% 2) Visión: objetos (y obstáculo)
-if isfile(cfg.archivo_camara)
+if isfile(cfg.archivo_camara) && ~strcmp(origen_foto, 'sintetica')
     c = load(cfg.archivo_camara); H_nom = c.H_nom;
 else
     [~, H_nom] = fp.camara_nominal(cfg);
 end
 [B_M, info] = fp.detectar_bloques(cfg, im, H_nom);
 fprintf('Objetos encontrados: %d\n', size(B_M, 1));
+if isempty(B_M), error('No se encontró ningún objeto en la alfombra.'); end
 if con_obstaculo && size(B_M, 1) > cfg.n_bloques
     warning('Hay %d objetos: se apilan los primeros %d.', size(B_M, 1), cfg.n_bloques);
     B_M = B_M(1:cfg.n_bloques, :);
@@ -142,7 +143,6 @@ if usar_robot
     if ~strcmpi(r, 's'), disp('Cancelado.'); return; end
     comando = [comando ' --real'];
 end
-[st, salida] = system(comando);
-disp(salida);
+st = system(comando, '-echo');
 if st ~= 0, error('Python terminó con error.'); end
 fprintf('Corrida guardada en %s\n', corrida);

@@ -13,8 +13,8 @@ centro = [298.4 134.2];
 largo = 85;
 ancho = 85;
 alto = 274;
-redondo = true;
-giro = 0;
+redondo = true;            % termo: el giro sale solo de dónde está
+giro = 0;                  %#ok<NASGU> solo se usa si no es redondo
 margen = 25;
 
 usar_robot = true;
@@ -157,7 +157,6 @@ if usar_robot
     if ~strcmpi(r, 's'), disp('Cancelado.'); return; end
     comando = [comando ' --real'];
 end
-[st, salida] = system(comando);
-disp(salida);
+st = system(comando, '-echo');
 if st ~= 0, error('Python terminó con error.'); end
 fprintf('Corrida guardada en %s\n', corrida);

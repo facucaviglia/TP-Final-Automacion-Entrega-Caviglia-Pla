@@ -11,9 +11,10 @@ cfg = fp.config_tarea();
 
 %% 1) Cámara: foto y homografía nominal marcando las referencias a mano
 foto = fullfile(cfg.dir_calibracion, 'foto_calibracion.png');
-[st, salida] = system(sprintf('"%s" "%s" foto "%s" --indice %d', cfg.python, ...
-    cfg.robot_py, foto, cfg.camara.indice));
+[st, salida] = system(sprintf('"%s" "%s" foto "%s" --indice %d --ancho %d --alto %d', cfg.python, ...
+    cfg.robot_py, foto, cfg.camara.indice, cfg.camara.resolucion));
 disp(salida);
+if st ~= 0, error('No se pudo sacar la foto (revisar cfg.camara.indice en config_tarea).'); end
 im = double(imread(foto)) / 255;
 H_nom = fp.calibrar_camara(cfg, im, cfg.archivo_camara);
 [B_M, info] = fp.detectar_bloques(cfg, im, H_nom);

@@ -232,7 +232,7 @@ def ejecutar(args):
             print(f"El robot está a {dif:.0f} grados del reposo {fmt(q0)} (ahora {fmt(actual)}).")
             print("Ir directo en MovJ puede barrer la mesa. Llevalo a mano cerca del reposo "
                   "(robot_e6.py medir) o confirmá que el camino está libre.")
-            if input("¿Ir igual al reposo? (s/n) ").strip().lower() != "s":
+            if preguntar("¿Ir igual al reposo? (s/n) ") != "s":
                 return
         if dif > 1:
             print(f"El robot está a {dif:.1f} grados del inicio del plan: primero va al reposo {fmt(q0)}")
@@ -301,8 +301,16 @@ def ultimo_plan():
 
 
 def esperar(paso, texto):
-    if paso:
-        input(f"  Enter para: {texto} (Ctrl+C corta) ")
+    if paso and preguntar(f"  Enter para: {texto} (Ctrl+C corta) ") is None:
+        raise SystemExit("--paso necesita una terminal para esperar cada Enter")
+
+
+def preguntar(texto):
+    """input() que no se cuelga cuando lo llama MATLAB: sin terminal devuelve None."""
+    if not sys.stdin or not sys.stdin.isatty():
+        print(texto + "\n  Sin terminal no se puede contestar: correr este comando en una terminal.")
+        return None
+    return input(texto).strip().lower()
 
 
 # %% probar: lista de pruebas para la primera vez con el robot
