@@ -1,4 +1,4 @@
-%% Final Automación Industrial 22.90 - Parte 2: trayectorias sin choques
+%% Final Automación Industrial 22.90 - Trayectorias sin choques
 % Simulación, no usa el robot. Reposo, esquivar un obstáculo, plan de pick
 % and place de una escena de ejemplo, trayectoria en el tiempo y prueba con
 % muchas escenas al azar y con otros objetos.

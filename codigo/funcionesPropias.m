@@ -138,7 +138,7 @@ end
 cfg.robot_py = fullfile(raiz, 'robot_e6.py');
 cfg.dir_corridas = fullfile(raiz, 'corridas');
 
-% Calibraciones del laboratorio (las guarda Lab1_Calibracion.m)
+% Calibraciones del laboratorio (las guarda Calibracion.m)
 cfg.dir_calibracion = fullfile(raiz, 'calibracion');
 cfg.archivo_camara = fullfile(cfg.dir_calibracion, 'calibracion_camara.mat');
 cfg.archivo_mesa = fullfile(cfg.dir_calibracion, 'calibracion_mesa.mat');
@@ -1154,7 +1154,7 @@ for k = 1:numel(fb)
         end
     end
     if mejor > 0.35 || fb(k).area > a_max
-        verde = abs(mod(tono_r - tono_fondo + 180, 360) - 180) < 35 & sr > 0.06;
+        verde = abs(mod(tono_r - tono_fondo + 180, 360) - 180) < 35 & sr > 0.12;
         s1 = mayor_componente(iopen(sel0 & ~verde, kcircle(3)) > 0.5);
         if nnz(s1) > 0.3 * nnz(sel0), sel0 = s1; end
         du = U(sel0) - mean(U(sel0)); dv = V(sel0) - mean(V(sel0));

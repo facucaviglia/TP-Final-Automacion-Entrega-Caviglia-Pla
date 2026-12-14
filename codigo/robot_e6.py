@@ -8,7 +8,7 @@ Sin --real no mueve nada: solo muestra los comandos ("en seco").
   python robot_e6.py foto salida.png          saca una foto con la cámara cenital
   python robot_e6.py ejecutar plan.json --real   ejecuta el plan que arma MATLAB
 
-foto, marcas y ejecutar los llaman solos Lab1, Lab2 y Lab3 desde MATLAB.
+foto, marcas y ejecutar los llaman solos Calibracion, Parte2 y Parte3 desde MATLAB.
 """
 import argparse
 import json

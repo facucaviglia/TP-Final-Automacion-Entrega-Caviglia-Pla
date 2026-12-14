@@ -1,8 +1,8 @@
-%% Final Automación Industrial 22.90 - Laboratorio 1: calibración
+%% Final Automación Industrial 22.90 - Calibración
 % Se hace una vez por turno de laboratorio, antes del pick and place, y se
 % corre por secciones (Run Section). 1) foto y clic en las cuatro marcas de
 % la mesa, 2) tocar las marcas con la ventosa, 3) guardar dónde está la mesa.
-% Lo que guarda (carpeta calibracion) lo usan después Lab2 y Lab3.
+% Lo que guarda (carpeta calibracion) lo usan después Parte2 y Parte3.
 
 clear; clc; close all;
 cd(fileparts(mfilename('fullpath')));
@@ -37,4 +37,4 @@ if max(res) > 3
     warning('Residuo grande: revisar el orden de las marcas o volver a tocarlas.');
 end
 save(cfg.archivo_mesa, 'origen', 'giro');
-disp('Guardado. Lab2 y Lab3 lo usan desde ahora.');
+disp('Guardado. Parte2 y Parte3 lo usan desde ahora.');

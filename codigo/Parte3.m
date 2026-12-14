@@ -1,7 +1,7 @@
-%% Final Automación Industrial 22.90 - Laboratorio 2: pick and place
+%% Final Automación Industrial 22.90 - Parte 3: pick and place
 % El programa principal. Saca la foto, encuentra los objetos, arma el plan
 % sin choques y Python lo ejecuta en el robot. Se corre entero (F5).
-% Antes tiene que estar hecha la calibración (Lab1_Calibracion.m).
+% Antes tiene que estar hecha la calibración (Calibracion.m).
 
 clear; clc; close all;
 cd(fileparts(mfilename('fullpath')));
@@ -13,13 +13,15 @@ origen_foto = 'camara';    % 'camara', 'archivo' o 'sintetica' (escena simulada)
 archivo_foto = '';         % solo con origen_foto = 'archivo'
 usar_robot = true;         % false: Python solo muestra los comandos
 velocidad = 20;            % en % de la velocidad máxima del robot
-con_obstaculo = false;     %#ok<*UNRCH> true: dos objetos y un termo naranja en la alfombra
+con_obstaculo = false;     %#ok<*UNRCH> true: dos objetos y un termo claro en la alfombra
 semilla = 7;               % solo con origen_foto = 'sintetica'
 
 %% Obstáculo (solo con con_obstaculo = true)
 alto_obstaculo = 90;
 margen = 25;
-solo_naranja = true;
+solo_termo = true;         % se queda solo con manchas claras y de poco color
+max_saturacion = 0.30;     % el termo verde agua casi gris tiene poca saturación
+min_brillo = 0.55;         % y es claro
 if con_obstaculo
     cfg.vision.toda_alfombra = true;
     cfg.pila_cruzar = true;
@@ -71,15 +73,16 @@ end
 
 obst = zeros(0, 7);
 if con_obstaculo
-    if solo_naranja && ~isempty(info.obst)
+    if solo_termo && ~isempty(info.obst)
         hsv = rgb2hsv(info.obst_color);
-        tono = hsv(:, 1) * 360;
-        es_naranja = tono >= 5 & tono <= 45 & hsv(:, 2) > 0.35;
-        for k = find(~es_naranja)'
-            fprintf('Se ignora un obstáculo que no es naranja (tono %.0f, saturación %.2f)\n', tono(k), hsv(k, 2));
+        es_termo = hsv(:, 2) < max_saturacion & hsv(:, 3) > min_brillo;
+        for k = 1:size(hsv, 1)
+            if es_termo(k), que = 'termo'; else, que = 'se ignora'; end
+            fprintf('Mancha %d: tono %.0f, saturación %.2f, brillo %.2f -> %s\n', k, hsv(k, 1) * 360, ...
+                hsv(k, 2), hsv(k, 3), que);
         end
-        info.obst = info.obst(es_naranja, :);
-        info.obst_color = info.obst_color(es_naranja, :);
+        info.obst = info.obst(es_termo, :);
+        info.obst_color = info.obst_color(es_termo, :);
     end
     for k = 1:size(info.obst, 1)
         o = info.obst(k, :);

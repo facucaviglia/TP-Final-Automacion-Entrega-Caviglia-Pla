@@ -1,4 +1,4 @@
-%% Final Automación Industrial 22.90 - Laboratorio 3: esquivar un obstáculo
+%% Final Automación Industrial 22.90 - Parte 2: esquivar un obstáculo
 % Lleva la ventosa de un lado al otro de un obstáculo (el termo) sin tocarlo
 % y vuelve al reposo. El obstáculo se carga a mano abajo, en la terna del
 % robot. Se corre entero (F5).

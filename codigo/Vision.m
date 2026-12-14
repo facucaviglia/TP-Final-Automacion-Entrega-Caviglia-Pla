@@ -1,4 +1,4 @@
-%% Final Automación Industrial 22.90 - Parte 3: visión
+%% Final Automación Industrial 22.90 - Visión
 % Simulación, no usa el robot ni la cámara. Fotos sintéticas de la mesa:
 % cada etapa de la detección, prueba con muchas fotos, ubicación de la mesa
 % respecto del robot y de la foto al plan.

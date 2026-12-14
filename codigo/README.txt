@@ -4,23 +4,25 @@ Pick and place con el DOBOT Magician E6
 
 QUÉ ES CADA ARCHIVO
 
-Simulación (no hace falta el robot)
-  Parte1_Modelo.m            Modelo DH del E6, verificación con poses conocidas, modelo
-                             simbólico, errores de medida y espacio de trabajo.
-  Parte2_Trayectorias.m      Trayectorias sin choques, plan de pick and place y pruebas
-                             con muchas escenas al azar.
-  Parte3_Vision.m            Visión con fotos simuladas: cada etapa de la detección y
-                             prueba con muchas fotos.
-
-Laboratorio (con el robot y la cámara, en este orden)
-  Lab1_Calibracion.m         CALIBRAR. Una vez por turno de laboratorio, por secciones.
-                             Ubica la cámara y la mesa respecto del robot.
-  Lab2_PickAndPlace.m        PICK AND PLACE. El programa principal, se corre entero (F5).
+Las tres partes del trabajo
+  Parte1.m                   MODELO. Modelo DH del E6 en pose cero, corrimiento de la
+                             punta por errores de medida y espacio de trabajo.
+  Parte2.m                   ESQUIVAR UN OBSTÁCULO. Lleva la ventosa de un lado al otro
+                             del termo sin tocarlo y vuelve al reposo.
+  Parte3.m                   PICK AND PLACE. El programa principal, se corre entero (F5).
                              Saca la foto, encuentra los objetos, arma el plan sin choques
                              y lo ejecuta. Con con_obstaculo = true apila dos objetos
                              esquivando el termo.
-  Lab3_EsquivarObstaculo.m   ESQUIVAR UN OBSTÁCULO. Lleva la ventosa de un lado al otro
-                             del termo sin tocarlo y vuelve al reposo.
+
+Calibración (con el robot y la cámara, antes de Parte2 y Parte3)
+  Calibracion.m              Una vez por turno de laboratorio, por secciones. Ubica la
+                             cámara y la mesa respecto del robot.
+
+Simulación (no hace falta el robot)
+  Trayectorias.m             Trayectorias sin choques, plan de pick and place y pruebas
+                             con muchas escenas al azar.
+  Vision.m                   Visión con fotos simuladas: cada etapa de la detección y
+                             prueba con muchas fotos.
 
 Funciones
   funcionesPropias.m         Todas las funciones que escribimos: configuración de la
@@ -34,8 +36,8 @@ Funciones
   requirements.txt           Librerías de Python.
   calibracion/               La última calibración que hicimos en el laboratorio.
 
-Al correr se crean figuras/ (Partes 1 a 3) y corridas/ (una carpeta por corrida del
-laboratorio con la foto, la detección, el plan y su figura).
+Al correr se crean figuras/ (Parte1, Trayectorias y Vision) y corridas/ (una carpeta
+por corrida del laboratorio con la foto, la detección, el plan y su figura).
 
 
 QUÉ HACE FALTA
@@ -55,11 +57,11 @@ QUÉ HACE FALTA
 
 ANTES DE IR (sin robot)
 
-  1. Parte1_Modelo.m, Parte2_Trayectorias.m y Parte3_Vision.m: corren enteras y dejan
-     las figuras en figuras/.
-  2. Lab2_PickAndPlace.m con origen_foto = 'sintetica' y usar_robot = false: arma una
-     escena simulada, la detecta, planifica y Python muestra los comandos en seco.
-  3. Lab3_EsquivarObstaculo.m con usar_robot = false: lo mismo con el termo.
+  1. Parte1.m, Trayectorias.m y Vision.m: corren enteras sin el robot y dejan las
+     figuras en figuras/.
+  2. Parte3.m con origen_foto = 'sintetica' y usar_robot = false: arma una escena
+     simulada, la detecta, planifica y Python muestra los comandos en seco.
+  3. Parte2.m con usar_robot = false: lo mismo con el termo.
 
 
 EN EL LABORATORIO
@@ -71,19 +73,19 @@ EN EL LABORATORIO
          ..\.venv\Scripts\python robot_e6.py probar --real
      El error de las cinco poses tiene que dar cerca de 0 mm. Si la ventosa anda con otra
      salida, el programa dice qué poner en cfg.salida_ventosa.
-  3. Lab1_Calibracion.m por secciones:
+  3. Calibracion.m por secciones:
        sección 1  saca la foto y pide clic en las cuatro marcas de la mesa. Si la foto no
                   sale, probar otro cfg.camara.indice (0 o 1).
        sección 2  imprime el comando de Python para tocar las marcas con la ventosa en
                   modo arrastre. Se corre en la terminal (Enter en cada marca, s si no se
                   llega).
        sección 3  calcula dónde está la mesa. Los residuos tienen que dar menos de 3 mm.
-  4. Lab2_PickAndPlace.m entero. Muestra los objetos encontrados, el plan y la holgura
+  4. Parte3.m entero. Muestra los objetos encontrados, el plan y la holgura
      mínima, y pregunta antes de mover. Mientras se mueve, la salida de Python aparece en
      la ventana de comandos.
-  5. Lab2_PickAndPlace.m con con_obstaculo = true, con dos objetos y el termo naranja
+  5. Parte3.m con con_obstaculo = true, con dos objetos y el termo claro
      en la alfombra.
-  6. Lab3_EsquivarObstaculo.m con la posición y el alto del termo cargados arriba.
+  6. Parte2.m con la posición y el alto del termo cargados arriba.
 
   Antes de cada plan el robot va solo al reposo. Si está a más de 45 grados del reposo,
   Python pregunta antes de moverlo, y desde MATLAB no se puede contestar: llevarlo a mano
